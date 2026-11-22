@@ -1,5 +1,11 @@
 import { request } from "../services/productApi.js";
 
-export async function getProducts() {
+async function getProducts() {
     return await request("/product");
 }
+
+async function getProductById(id) {
+    return await request(`/product/${id}`);
+}
+
+export { getProducts, getProductById };
