@@ -22,4 +22,28 @@ function filterProducts(products, status) {
     return products.filter(product => product.status === status);
 }
 
-export { getProducts, getProductById, searchProducts, filterProducts };
+function sortProducts(products, sortBy) {
+    const sortedProducts = [...products];
+
+    if (sortBy === "title") {
+        sortedProducts.sort(
+            (a, b) => a.title.localeCompare(b.title)
+        );
+    }
+
+    if (sortBy === "price") {
+        sortedProducts.sort(
+            (a, b) => a.price - b.price
+        );
+    }
+
+    if (sortBy === "date") {
+        sortedProducts.sort(
+            (a, b) => new Date(b.date) - new Date(a.date)
+        );
+    }
+
+    return sortedProducts;
+}
+
+export { getProducts, getProductById, searchProducts, filterProducts, sortProducts };
