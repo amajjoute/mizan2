@@ -8,10 +8,18 @@ async function getProductById(id) {
     return await request(`/product/${id}`);
 }
 
-async function searchProducts(products, searchTerm) {
+function searchProducts(products, searchTerm) {
     return products.filter(
         product => product.name.toLowerCase().includes(searchTerm.toLowerCase())
     );
 }
 
-export { getProducts, getProductById, searchProducts };
+function filterProducts(products, status) {
+    if (status === "all") {
+        return products;
+    }
+
+    return products.filter(product => product.status === status);
+}
+
+export { getProducts, getProductById, searchProducts, filterProducts };
