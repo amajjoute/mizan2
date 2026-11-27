@@ -46,4 +46,14 @@ function sortProducts(products, sortBy) {
     return sortedProducts;
 }
 
-export { getProducts, getProductById, searchProducts, filterProducts, sortProducts };
+function getFilteredProducts(products, searchTerm, status, sortBy) {
+    let result = searchProducts(products, searchTerm);
+
+    result = filterProducts(result, status);
+
+    result = sortProducts(result, sortBy);
+
+    return result;
+}
+
+export { getProducts, getProductById, searchProducts, filterProducts, sortProducts, getFilteredProducts };
