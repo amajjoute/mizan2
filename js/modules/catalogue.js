@@ -8,9 +8,10 @@ async function getProductById(id) {
     return await request(`/product/${id}`);
 }
 
-function searchProducts(products, searchTerm) {
+function searchProducts(products, searchTerm = "") {
+    searchTerm = searchTerm.trim().toLowerCase();
     return products.filter(
-        product => product.title.toLowerCase().includes(searchTerm.toLowerCase())
+        product => product.title.toLowerCase().includes(searchTerm)
     );
 }
 
