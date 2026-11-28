@@ -10,7 +10,7 @@ async function getProductById(id) {
 
 function searchProducts(products, searchTerm) {
     return products.filter(
-        product => product.name.toLowerCase().includes(searchTerm.toLowerCase())
+        product => product.title.toLowerCase().includes(searchTerm.toLowerCase())
     );
 }
 
