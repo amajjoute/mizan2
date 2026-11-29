@@ -1,22 +1,61 @@
-import { getProducts } from "../modules/catalogue.js";
+import {
+    getProducts,
+    getFilteredProducts
+} from "../modules/catalogue.js";
+
 import { renderProducts } from "./products.js";
 
-async function renderCatalogue() {
-    const status = document.querySelector("#catalogue-status");
+let allProducts = [];
+let controlsInitialized = false;
 
-    status.textContent = "Chargement des articles...";
+function updateCatalogue() {
+    const searchTerm = document.querySelector("#search-product").value;
+    const status = document.querySelector("#filter-status").value;
+    const sortBy = document.querySelector("#sort-products").value;
+
+    const filteredProducts = getFilteredProducts(
+        allProducts,
+        searchTerm,
+        status,
+        sortBy
+    );
+
+    renderProducts(filteredProducts);
+
+    const catalogueStatus = document.querySelector("#catalogue-status");
+
+    catalogueStatus.textContent = filteredProducts.length === 0
+        ? "Aucun résultat trouvé."
+        : `${filteredProducts.length} article(s) affiché(s).`;
+}
+
+function initCatalogueControls() {
+    if (controlsInitialized) return;
+
+    const searchInput = document.querySelector("#search-product");
+    const statusFilter = document.querySelector("#filter-status");
+    const sortSelect = document.querySelector("#sort-products");
+
+    searchInput.addEventListener("input", updateCatalogue);
+    statusFilter.addEventListener("change", updateCatalogue);
+    sortSelect.addEventListener("change", updateCatalogue);
+
+    controlsInitialized = true;
+}
+
+async function renderCatalogue() {
+    const catalogueStatus = document.querySelector("#catalogue-status");
+
+    catalogueStatus.textContent = "Chargement des articles...";
 
     try {
-        const products = await getProducts();
+        allProducts = await getProducts();
 
-        renderProducts(products);
-
-        status.textContent = products.length === 0
-            ? "Aucun article disponible."
-            : "";
+        initCatalogueControls();
+        updateCatalogue();
 
     } catch (error) {
-        status.textContent = "Impossible de charger les articles.";
+        catalogueStatus.textContent = "Impossible de charger les articles.";
         console.error(error);
     }
 }
