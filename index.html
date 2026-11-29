@@ -148,6 +148,27 @@
             </header>
 
             <div id="catalogue-status"></div>
+
+            <div class="catalogue-controls">
+                <input
+                    type="search"
+                    id="search-product"
+                    placeholder="Rechercher un article..."
+                >
+
+                <select id="filter-status">
+                    <option value="all">Tous les statuts</option>
+                    <option value="available">Disponible</option>
+                    <option value="unavailable">Indisponible</option>
+                </select>
+
+                <select id="sort-products">
+                    <option value="title">Trier par titre</option>
+                    <option value="price">Trier par prix</option>
+                    <option value="date">Trier par date</option>
+                </select>
+            </div>
+
             <div id="products-container"></div>
         </section>
     </main>
