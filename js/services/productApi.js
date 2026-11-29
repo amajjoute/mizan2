@@ -44,7 +44,7 @@ export async function request(path, options = {}) {
     const URL = `${API_BASE_URL}${path}`;
 
     try {
-        if (typeof navigator !== "undefined" && !navigator.onLine === false) {
+        if (typeof navigator !== "undefined" && navigator.onLine === false) {
             throw new ApiError(
                 "offline",
                 null,
