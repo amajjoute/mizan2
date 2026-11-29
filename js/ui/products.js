@@ -15,12 +15,21 @@ function renderProducts(products) {
 
         const price = document.createElement("p");
         price.textContent = `${product.price} MAD`;
+        price.classList.add("product-price")
 
         const status = document.createElement("p");
         status.textContent = product.status;
+        status.classList.add("product-status");
+        
+        if (product.status === "available") {
+            status.classList.add("product-status--available");
+        } else if (product.status === "unavailable") {
+            status.classList.add("product-status--unavailable");
+        }
 
         const date = document.createElement("p");
         date.textContent = product.date;
+        date.classList.add("product-date");
 
         card.appendChild(title);
         card.appendChild(description);
