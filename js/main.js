@@ -1,6 +1,8 @@
 import { renderCards } from "./ui/cards.js";
 import { loadHistoryChart } from "./ui/chart.js";
 import { initEstimator } from "./modules/estimator.js";
+import { initNavigation } from "./ui/navigation.js";
+import { renderCatalogue } from "./ui/render.js";
 
 const currency = document.querySelector("#currency");
 const refreshButton = document.querySelector("#actualiser");
@@ -35,3 +37,4 @@ historyPeriod.addEventListener("change", () => {
 });
 
 initEstimator();
+initNavigation(renderCatalogue);
